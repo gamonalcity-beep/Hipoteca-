@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Hipoteca Clara</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8;--soft:#eff6ff;--good:#047857;--bad:#b91c1c;--warn:#b45309;--shadow:0 10px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button,input,select{font:inherit}.app{max-width:1080px;margin:auto;padding:16px 16px 40px}.hero{background:linear-gradient(145deg,#0f172a,#1e293b);color:#fff;padding:24px;border-radius:26px;box-shadow:var(--shadow)}.hero-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.hero h1{margin:0;font-size:28px}.hero p{margin:8px 0 0;color:#cbd5e1}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.1);font-size:12px;color:#e2e8f0;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.tab{border:0;background:#fff;color:var(--muted);padding:11px 8px;border-radius:14px;font-weight:700;box-shadow:0 3px 14px rgba(15,23,42,.04);cursor:pointer}.tab.active{background:var(--text);color:#fff}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid rgba(226,232,240,.8);border-radius:22px;padding:18px;box-shadow:var(--shadow)}.card h2{margin:0 0 14px;font-size:19px}.card h3{margin:0 0 8px;font-size:16px}.field{margin-top:12px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}.field .hint{font-weight:500;color:var(--muted)}input,select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hidden{display:none!important}.note{font-size:12px;line-height:1.45;color:var(--muted);margin:9px 0 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.metric{background:#fff;border:1px solid var(--line);padding:14px;border-radius:18px;min-height:92px}.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.metric b{font-size:20px;line-height:1.1}.metric.primary{background:var(--soft);border-color:#bfdbfe}.callout{margin-top:12px;padding:15px;border-radius:17px;background:#f8fafc;border:1px solid var(--line)}.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.btn{border:0;border-radius:13px;padding:11px 14px;font-weight:800;cursor:pointer}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2)}.btn-secondary{background:#eef2f7;color:#1e293b}.btn-danger{background:#fef2f2;color:#991b1b}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.summary-bar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:14px}.summary-piece{padding:14px;background:#fff;border:1px solid var(--line);border-radius:17px}.summary-piece span{display:block;color:var(--muted);font-size:12px}.summary-piece strong{display:block;margin-top:5px}.offer-list{display:grid;gap:10px;margin-top:12px}.offer{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}.offer-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.offer-title{font-weight:900}.offer-sub{font-size:12px;color:var(--muted);margin-top:3px}.offer-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.offer-stat{padding:9px;border-radius:12px;background:#f8fafc}.offer-stat span{font-size:11px;color:var(--muted);display:block}.offer-stat b{font-size:14px}.best{border-color:#86efac;background:#f0fdf4}.badge{font-size:11px;background:#dcfce7;color:#166534;border-radius:999px;padding:5px 8px;font-weight:800}.amort-result{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.mini{padding:12px;border-radius:15px;background:#f8fafc;border:1px solid var(--line)}.mini span{font-size:11px;color:var(--muted);display:block}.mini b{font-size:16px}.toggle-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toggle-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:800;color:var(--muted);cursor:pointer}.toggle-btn.active{background:var(--soft);border-color:#93c5fd;color:#1d4ed8}.footer{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}.install{display:none;margin-top:10px;background:#fff;color:#0f172a}.sep{height:1px;background:var(--line);margin:16px 0}
+@media(max-width:760px){.grid,.metrics,.summary-bar,.offer-stats,.amort-result{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:1fr 1fr}.hero-top{display:block}.pill{margin-top:12px}.row{grid-template-columns:1fr}.metric b{font-size:18px}}
+@media(max-width:430px){.app{padding:10px 10px 28px}.hero{padding:20px;border-radius:22px}.hero h1{font-size:24px}.metrics,.summary-bar,.offer-stats,.amort-result{grid-template-columns:1fr 1fr}.card{padding:15px}.tab{font-size:13px}.metric{min-height:84px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="hero">
+  <div class="hero-top">
+    <div><h1>Hipoteca Clara</h1><p>Compra, financiación, ofertas y amortización en una sola aplicación.</p></div>
+    <span class="pill">Cálculo local · Sin conexión</span>
+  </div>
+  <button id="installBtn" class="btn install" type="button">Instalar aplicación</button>
+</section>
+
+<nav class="tabs" aria-label="Secciones">
+  <button class="tab active" data-page="sim" type="button">Simulador</button>
+  <button class="tab" data-page="compare" type="button">Comparar</button>
+  <button class="tab" data-page="amort" type="button">Amortizar</button>
+  <button class="tab" data-page="guide" type="button">Resumen</button>
+</nav>
+
+<section id="sim" class="page active">
+<div class="grid">
+<section class="card">
+<h2>Vivienda</h2>
+<div class="field"><label for="price">Precio de compra <span class="hint">€</span></label><input id="price" type="number" min="0" step="1000" value="259000"></div>
+<div class="field"><label for="home">Tipo de vivienda</label><select id="home"><option value="new">Vivienda nueva</option><option value="used">Segunda mano</option></select></div>
+<div id="ivaBox" class="field"><label for="iva">IVA <span class="hint">%</span></label><input id="iva" type="number" min="0" step="0.1" value="10"></div>
+<div id="itpBox" class="field hidden"><label for="itp">ITP <span class="hint">%</span></label><input id="itp" type="number" min="0" step="0.1" value="8"></div>
+<div class="field"><label for="costs">Impuestos, tasas y otros <span class="hint">% sobre precio</span></label><input id="costs" type="number" min="0" step="0.1" value="3"><p class="note">Partimos de un 3% conservador y editable. En vivienda nueva se suma además el IVA.</p></div>
+<div class="row">
+<div class="field"><label for="paid">Ya aportado <span class="hint">€</span></label><input id="paid" type="number" min="0" step="1000" value="0"></div>
+<div class="field"><label for="savings">Ahorros actuales <span class="hint">€</span></label><input id="savings" type="number" min="0" step="1000" value="0"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Hipoteca</h2>
+<div class="field"><label for="loan">Importe solicitado <span class="hint">€</span></label><input id="loan" type="number" min="0" step="1000" value="225000"><p class="note">Tú eliges el importe. No se fuerza a que sea precio menos entrada.</p></div>
+<div class="row">
+<div class="field"><label for="type">Modalidad</label><select id="type"><option value="fixed">Fija</option><option value="variable">Variable</option><option value="mixed">Mixta</option></select></div>
+<div class="field"><label for="years">Plazo total <span class="hint">años</span></label><input id="years" type="number" min="1" max="50" value="30"></div>
+</div>
+<div id="fixed">
+<div class="field"><label for="fixedRate">TIN fijo <span class="hint">%</span></label><input id="fixedRate" type="number" min="0" step="0.01" value="2.50"></div>
+</div>
+<div id="variable" class="hidden">
+<div class="row"><div class="field"><label for="index">Índice actual <span class="hint">%</span></label><input id="index" type="number" step="0.01" value="2.00"></div><div class="field"><label for="spread">Diferencial <span class="hint">%</span></label><input id="spread" type="number" step="0.01" value="0.70"></div></div>
+<div class="row"><div class="field"><label for="future">Índice futuro estimado <span class="hint">%</span></label><input id="future" type="number" step="0.01" value="2.00"></div><div class="field"><label for="review">Primera revisión <span class="hint">meses</span></label><select id="review"><option value="6">6 meses</option><option value="12" selected>12 meses</option></select></div></div>
+<p class="note">Tras la primera revisión se mantiene el índice futuro que indiques, únicamente para comparar escenarios.</p>
+</div>
+<div id="mixed" class="hidden">
+<div class="row"><div class="field"><label for="mixYears">Tramo fijo <span class="hint">años</span></label><input id="mixYears" type="number" min="1" value="5"></div><div class="field"><label for="mixFixed">TIN tramo fijo <span class="hint">%</span></label><input id="mixFixed" type="number" min="0" step="0.01" value="2.30"></div></div>
+<div class="row"><div class="field"><label for="mixIndex">Índice posterior <span class="hint">%</span></label><input id="mixIndex" type="number" step="0.01" value="2.00"></div><div class="field"><label for="mixSpread">Diferencial posterior <span class="hint">%</span></label><input id="mixSpread" type="number" step="0.01" value="0.70"></div></div>
+</div>
+<div class="btn-row"><button id="saveOffer" class="btn btn-primary" type="button">Guardar como oferta</button></div>
+</section>
+</div>
+
+<section class="card" style="margin-top:14px">
+<h2>Resultado de la operación</h2>
+<div class="metrics">
+<div class="metric primary"><small>Cuota inicial</small><b id="payment">-</b></div>
+<div class="metric"><small>Coste total compra</small><b id="total">-</b></div>
+<div class="metric"><small>Impuestos + gastos</small><b id="extra">-</b></div>
+<div class="metric"><small>Financiación / precio</small><b id="ltv">-</b></div>
+<div class="metric"><small>Dinero propio necesario</small><b id="own">-</b></div>
+<div class="metric"><small>Pendiente desde hoy</small><b id="now">-</b></div>
+<div class="metric"><small>Intereses estimados</small><b id="interest">-</b></div>
+<div class="metric"><small>Total devuelto al banco</small><b id="bank">-</b></div>
+</div>
+<div id="status" class="callout"></div>
+</section>
+</section>
+
+<section id="compare" class="page">
+<section class="card">
+<h2>Comparador de ofertas</h2>
+<p class="note">Configura una hipoteca en "Simulador" y pulsa "Guardar como oferta". Puedes comparar hasta 6 escenarios.</p>
+<div id="offerList" class="offer-list"></div>
+<div id="emptyOffers" class="callout">Todavía no has guardado ninguna oferta.</div>
+<div class="btn-row"><button id="clearOffers" class="btn btn-danger" type="button">Borrar todas</button></div>
+</section>
+</section>
+
+<section id="amort" class="page">
+<div class="grid">
+<section class="card">
+<h2>Amortización anticipada</h2>
+<p class="note">Usa las condiciones actuales del simulador. Para variables y mixtas se toma el tipo vigente estimado en el momento de amortizar.</p>
+<div class="row"><div class="field"><label for="amortYear">Año en que amortizas</label><input id="amortYear" type="number" min="1" value="5"></div><div class="field"><label for="amortAmount">Importe a amortizar <span class="hint">€</span></label><input id="amortAmount" type="number" min="0" step="1000" value="10000"></div></div>
+<div class="field"><label for="commission">Comisión estimada <span class="hint">%</span></label><input id="commission" type="number" min="0" step="0.01" value="0"><p class="note">Déjala a 0 si tu oferta no aplica comisión o si solo quieres comparar el efecto financiero.</p></div>
+<div class="field"><label>Objetivo de la amortización</label><div class="toggle-group"><button class="toggle-btn active" data-mode="term" type="button">Reducir plazo</button><button class="toggle-btn" data-mode="payment" type="button">Reducir cuota</button></div></div>
+</section>
+<section class="card">
+<h2>Impacto estimado</h2>
+<div class="amort-result">
+<div class="mini"><span>Capital antes de amortizar</span><b id="amortBalance">-</b></div>
+<div class="mini"><span>Nueva cuota</span><b id="amortNewPayment">-</b></div>
+<div class="mini"><span>Nuevo plazo restante</span><b id="amortNewTerm">-</b></div>
+<div class="mini"><span>Intereses sin amortizar</span><b id="amortInterestOld">-</b></div>
+<div class="mini"><span>Intereses tras amortizar</span><b id="amortInterestNew">-</b></div>
+<div class="mini"><span>Ahorro estimado</span><b id="amortSavings">-</b></div>
+</div>
+<div id="amortMessage" class="callout"></div>
+</section>
+</div>
+</section>
+
+<section id="guide" class="page">
+<section class="card">
+<h2>Resumen de tu simulación</h2>
+<div class="summary-bar"><div class="summary-piece"><span>Compra estimada</span><strong id="sumPurchase">-</strong></div><div class="summary-piece"><span>Hipoteca</span><strong id="sumLoan">-</strong></div><div class="summary-piece"><span>Cuota inicial</span><strong id="sumPayment">-</strong></div></div>
+<div class="sep"></div>
+<h3>Qué incluye el cálculo</h3>
+<p class="note">En vivienda nueva: precio + IVA indicado + porcentaje conservador de impuestos, tasas y otros. En segunda mano: precio + ITP indicado + ese mismo porcentaje adicional. La financiación se calcula aparte y puede ser inferior, igual o superior al dinero que te quede por aportar.</p>
+<h3 style="margin-top:16px">Interpretación</h3>
+<p id="guideText" class="note"></p>
+</section>
+<section class="footer">Simulador orientativo. Sistema francés de amortización. En hipotecas variables o mixtas no se puede conocer hoy el coste final real: depende del índice en futuras revisiones. Los impuestos y gastos definitivos dependen de la operación, la normativa aplicable y las facturas reales.</section>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>Number($(id).value)||0;
+const pos=id=>Math.max(0,val(id));
+const eur=x=>(Number(x)||0).toLocaleString('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const eur2=x=>(Number(x)||0).toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+let offers=[];
+let amortMode='term';
+let deferredInstallPrompt=null;
+
+function payment(P,annualRate,months){if(P<=0||months<=0)return 0;const r=annualRate/1200;return r===0?P/months:P*r/(1-Math.pow(1+r,-months));}
+function balance(P,annualRate,pmt,monthsPaid){const r=annualRate/1200;if(P<=0)return 0;if(r===0)return Math.max(0,P-pmt*monthsPaid);return Math.max(0,P*Math.pow(1+r,monthsPaid)-pmt*(Math.pow(1+r,monthsPaid)-1)/r);}
+function monthsForPayment(P,annualRate,pmt){if(P<=0)return 0;const r=annualRate/1200;if(r===0)return Math.ceil(P/pmt);if(pmt<=P*r)return Infinity;return Math.ceil(-Math.log(1-P*r/pmt)/Math.log(1+r));}
+function typeLabel(t){return t==='fixed'?'Fija':t==='variable'?'Variable':'Mixta';}
+
+function currentScenario(){
+ const price=pos('price'), taxRate=$('home').value==='new'?pos('iva'):pos('itp'), tax=price*taxRate/100, other=price*pos('costs')/100, total=price+tax+other;
+ const loan=pos('loan'), years=Math.max(1,pos('years')||1), months=Math.round(years*12), type=$('type').value;
+ let initial=0,later=0,totalBank=0,firstRate=0,laterRate=0,transition=months;
+ if(type==='fixed'){
+   firstRate=pos('fixedRate'); laterRate=firstRate; initial=payment(loan,firstRate,months); later=initial; totalBank=initial*months;
+ } else if(type==='variable'){
+   firstRate=val('index')+val('spread'); laterRate=val('future')+val('spread'); transition=Math.min(months,Math.max(1,pos('review')||12));
+   initial=payment(loan,firstRate,months); const b=balance(loan,firstRate,initial,transition); const rem=months-transition; later=rem>0?payment(b,laterRate,rem):initial; totalBank=initial*transition+later*rem;
+ } else {
+   firstRate=pos('mixFixed'); laterRate=val('mixIndex')+val('mixSpread'); transition=Math.min(months,Math.max(1,Math.round(pos('mixYears')*12)));
+   initial=payment(loan,firstRate,months); const b=balance(loan,firstRate,initial,transition); const rem=months-transition; later=rem>0?payment(b,laterRate,rem):initial; totalBank=initial*transition+later*rem;
+ }
+ const own=Math.max(0,total-loan), now=Math.max(0,own-pos('paid')), left=pos('savings')-now;
+ return {price,tax,other,total,loan,years,months,type,initial,later,totalBank,interest:Math.max(0,totalBank-loan),firstRate,laterRate,transition,own,now,left,ltv:price?loan/price*100:0};
+}
+
+function calc(){
+ const s=currentScenario();
+ $('total').textContent=eur(s.total); $('extra').textContent=eur(s.tax+s.other); $('payment').textContent=eur2(s.initial); $('ltv').textContent=s.ltv.toLocaleString('es-ES',{maximumFractionDigits:1})+' %'; $('own').textContent=eur(s.own); $('now').textContent=eur(s.now); $('interest').textContent=eur(s.interest); $('bank').textContent=eur(s.totalBank);
+ const status=$('status');
+ if(pos('savings')===0){status.className='callout';status.textContent='Introduce tus ahorros si quieres saber cuánto colchón te quedaría después de la compra.'}
+ else if(s.left>=0){status.className='callout good';status.textContent='Después de completar la operación conservarías aproximadamente '+eur(s.left)+' de ahorro.'}
+ else{status.className='callout bad';status.textContent='Con los ahorros indicados te faltarían aproximadamente '+eur(Math.abs(s.left))+'.'}
+ $('sumPurchase').textContent=eur(s.total);$('sumLoan').textContent=eur(s.loan);$('sumPayment').textContent=eur2(s.initial);
+ $('guideText').textContent='Estás financiando aproximadamente el '+s.ltv.toLocaleString('es-ES',{maximumFractionDigits:1})+'% del precio de la vivienda. Necesitarías aportar en total '+eur(s.own)+' de dinero propio y, descontando lo ya entregado, quedarían '+eur(s.now)+' por cubrir desde hoy. El coste estimado del préstamo es de '+eur(s.interest)+' en intereses bajo el escenario de tipos introducido.';
+ calcAmort();
+}
+
+function ui(){
+ $('ivaBox').classList.toggle('hidden',$('home').value!=='new'); $('itpBox').classList.toggle('hidden',$('home').value!=='used');
+ ['fixed','variable','mixed'].forEach(x=>$(x).classList.toggle('hidden',$('type').value!==x));
+ calc();
+}
+
+function saveOffer(){
+ if(offers.length>=6){alert('Puedes comparar hasta 6 ofertas. Borra alguna antes de añadir otra.');return;}
+ const s=currentScenario();
+ const name=prompt('Nombre de la oferta','Oferta '+(offers.length+1)); if(name===null)return;
+ offers.push({...s,name:name.trim()||('Oferta '+(offers.length+1)),id:Date.now()+Math.random()}); renderOffers(); switchPage('compare');
+}
+function renderOffers(){
+ const list=$('offerList'), empty=$('emptyOffers'); list.innerHTML=''; empty.classList.toggle('hidden',offers.length>0); if(!offers.length)return;
+ const minInterest=Math.min(...offers.map(o=>o.interest));
+ offers.forEach(o=>{const item=document.createElement('div');item.className='offer'+(o.interest===minInterest?' best':'');item.innerHTML=`<div class="offer-head"><div><div class="offer-title"></div><div class="offer-sub"></div></div>${o.interest===minInterest?'<span class="badge">Menos intereses</span>':''}</div><div class="offer-stats"><div class="offer-stat"><span>Cuota inicial</span><b>${eur2(o.initial)}</b></div><div class="offer-stat"><span>Hipoteca</span><b>${eur(o.loan)}</b></div><div class="offer-stat"><span>Intereses</span><b>${eur(o.interest)}</b></div><div class="offer-stat"><span>Total banco</span><b>${eur(o.totalBank)}</b></div></div><div class="btn-row"><button class="btn btn-danger remove-offer" type="button">Eliminar</button></div>`;item.querySelector('.offer-title').textContent=o.name;item.querySelector('.offer-sub').textContent=typeLabel(o.type)+' · '+o.years+' años · '+o.ltv.toLocaleString('es-ES',{maximumFractionDigits:1})+'% financiación';item.querySelector('.remove-offer').addEventListener('click',()=>{offers=offers.filter(x=>x.id!==o.id);renderOffers()});list.appendChild(item);});
+}
+
+function rateAtMonth(s,m){return m<s.transition?s.firstRate:s.laterRate;}
+function simulateToMonth(s,target){let P=s.loan,totalPaid=0,rate=s.firstRate,p=payment(P,rate,s.months);for(let m=0;m<target&&P>0;m++){if(m===s.transition){rate=s.laterRate;p=payment(P,rate,s.months-m);}const r=rate/1200;const interest=P*r;const principal=Math.min(P,p-interest);P=Math.max(0,P-principal);totalPaid+=p;}return {balance:P,totalPaid,rate,payment:p};}
+function remainingInterest(P,rate,pmt,months){if(P<=0||months<=0)return 0;let b=P,paid=0;for(let i=0;i<months&&b>0;i++){const r=rate/1200;const interest=b*r;const principal=Math.min(b,pmt-interest);if(principal<=0)return Infinity;b-=principal;paid+=Math.min(pmt,b+principal+interest);}return Math.max(0,paid-P);}
+function calcAmort(){
+ const s=currentScenario(),year=Math.max(1,Math.floor(pos('amortYear')||1)),target=Math.min(s.months-1,year*12),amount=pos('amortAmount'),commission=pos('commission')/100;
+ if(s.loan<=0||target<=0){return;}
+ const state=simulateToMonth(s,target),P=state.balance,rate=rateAtMonth(s,target),remaining=s.months-target,currentPmt=payment(P,rate,remaining),oldInterest=currentPmt*remaining-P;
+ const extra=Math.min(amount,P),newP=Math.max(0,P-extra),fee=extra*commission; let newPmt=0,newMonths=0,newInterest=0;
+ if(amortMode==='payment'){
+   newMonths=remaining; newPmt=payment(newP,rate,remaining); newInterest=newPmt*remaining-newP;
+ }else{
+   newPmt=currentPmt; newMonths=newP===0?0:monthsForPayment(newP,rate,currentPmt); newInterest=newP===0?0:(Number.isFinite(newMonths)?newPmt*newMonths-newP:Infinity);
+ }
+ const saving=Number.isFinite(newInterest)?oldInterest-newInterest-fee:0;
+ $('amortBalance').textContent=eur(P);$('amortNewPayment').textContent=eur2(newPmt);$('amortNewTerm').textContent=newMonths===0?'0 meses':Math.floor(newMonths/12)+' a '+(newMonths%12)+' m';$('amortInterestOld').textContent=eur(oldInterest);$('amortInterestNew').textContent=Number.isFinite(newInterest)?eur(newInterest):'No viable';$('amortSavings').textContent=Number.isFinite(newInterest)?eur(saving):'-';
+ $('amortMessage').className='callout '+(saving>=0?'good':'warn');$('amortMessage').textContent=extra===0?'Introduce un importe para ver el efecto.':amortMode==='term'?'Mantendrías aproximadamente la cuota y terminarías antes. El ahorro mostrado descuenta la comisión indicada.':'Mantendrías el plazo restante y reducirías la cuota. El ahorro mostrado descuenta la comisión indicada.';
+}
+
+function switchPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchPage(t.dataset.page)));
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',ui));
+$('saveOffer').addEventListener('click',saveOffer);$('clearOffers').addEventListener('click',()=>{offers=[];renderOffers()});
+document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',()=>{amortMode=b.dataset.mode;document.querySelectorAll('.toggle-btn').forEach(x=>x.classList.toggle('active',x===b));calcAmort()}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').style.display='inline-block';});
+$('installBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').style.display='none';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+ui();renderOffers();
+</script>
+</body>
+</html>
